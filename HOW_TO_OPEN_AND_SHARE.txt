@@ -1,0 +1,125 @@
+================================================================================
+HOW TO OPEN THE TRAVEL PLANNER ON YOUR PHONE AND SHARE IT WITH OTHERS
+================================================================================
+
+
+--------------------------------------------------------------------------------
+OPTION 1 — TEST ON YOUR PHONE (SAME Wi-Fi NETWORK)
+--------------------------------------------------------------------------------
+
+This lets you open the site on your phone while developing on your computer.
+
+Step 1: Start a local server on your computer
+
+  Open a terminal in the travel-planner folder and run:
+
+    npx serve .
+
+  (If prompted, accept installing the package.)
+
+  You will see output like:
+
+    Serving!
+    - Local:    http://localhost:3000
+    - Network:  http://192.168.1.42:3000
+
+Step 2: Open on your phone
+
+  • Connect your phone to the SAME Wi-Fi as your computer.
+  • Open Chrome or Safari on your phone.
+  • Type the Network address (e.g. http://192.168.1.42:3000) in the address bar.
+  • The Travel Planner should load.
+
+Step 3: Share with others on the same Wi-Fi
+
+  • Send them the Network URL (e.g. http://192.168.1.42:3000).
+  • They must be on the same Wi-Fi network.
+  • Your computer must stay on and the server must keep running.
+
+Note: This is for testing only. The link stops working when you close the server
+or turn off your computer.
+
+
+--------------------------------------------------------------------------------
+OPTION 2 — SHARE A PUBLIC LINK (FREE HOSTING)
+--------------------------------------------------------------------------------
+
+To share with anyone in the world, deploy the site to free hosting.
+
+--- GitHub Pages (recommended if you use GitHub) ---
+
+  1. Create a GitHub account at https://github.com
+  2. Create a new repository (e.g. travel-planner)
+  3. Upload the travel-planner folder files (index.html, style.css, script.js, assets/)
+  4. Go to repository Settings → Pages
+  5. Under "Source", select main branch and / (root), then Save
+  6. After a few minutes, your site will be at:
+
+       https://YOUR_USERNAME.github.io/travel-planner/
+
+  Share that URL with anyone.
+
+--- Netlify (easiest drag-and-drop) ---
+
+  1. Go to https://www.netlify.com and sign up (free)
+  2. Drag and drop your travel-planner folder onto the Netlify dashboard
+  3. Netlify gives you a URL like:
+
+       https://random-name-123.netlify.app
+
+  4. You can customize the site name in Site settings → Domain management
+
+--- Vercel ---
+
+  1. Go to https://vercel.com and sign up (free)
+  2. Import your project or upload the folder
+  3. Deploy — you get a URL like:
+
+       https://travel-planner-xyz.vercel.app
+
+
+--------------------------------------------------------------------------------
+OPTION 3 — OPEN ON YOUR COMPUTER ONLY
+--------------------------------------------------------------------------------
+
+For quick testing on desktop:
+
+  • Use Live Server in Cursor/VS Code (right-click index.html → Open with Live Server)
+  • Or run: npx serve .
+
+Do NOT rely on double-clicking index.html for mobile or API testing — some
+features may fail on the file:// protocol. Always use a local server.
+
+
+--------------------------------------------------------------------------------
+MOBILE FEATURES IN THIS APP
+--------------------------------------------------------------------------------
+
+  • Responsive layout for phone screens
+  • Hamburger menu (☰) in the top-right — tap to open/close navigation
+  • Touch-friendly buttons (minimum 44px tap targets)
+  • Form inputs sized to prevent unwanted zoom on iOS (16px font)
+  • Stacked search form and cards on small screens
+  • Dark mode toggle (🌙) works on mobile
+
+
+--------------------------------------------------------------------------------
+TROUBLESHOOTING
+--------------------------------------------------------------------------------
+
+  Problem: Phone cannot open the Network URL
+  Fix: Check both devices are on the same Wi-Fi. Allow the port through
+       Windows Firewall if prompted.
+
+  Problem: APIs (weather, attractions) do not work
+  Fix: Use http:// via a server, not file://. Deploy to HTTPS hosting for
+       best results when sharing publicly.
+
+  Problem: Menu does not open on phone
+  Fix: Hard refresh the page (clear cache). Tap the ☰ button next to 🌙.
+
+  Problem: Link shared via GitHub Pages shows 404
+  Fix: Ensure index.html is in the repository root (or correct subfolder path).
+
+
+================================================================================

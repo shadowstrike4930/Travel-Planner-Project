@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a7ea4">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Travel Planner</title>
+  <script>
+    if (localStorage.getItem("travel-planner-theme") === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="#hero" class="navbar__logo">Travel Planner</a>
+      <nav class="navbar__nav" id="navbar-nav">
+        <ul class="navbar__list">
+          <li><a href="#hero" class="navbar__link">Home</a></li>
+          <li><a href="#search" class="navbar__link">Search</a></li>
+          <li><a href="#favorites" class="navbar__link">Favorites</a></li>
+          <li><a href="#weather" class="navbar__link">Weather</a></li>
+          <li><a href="#attractions" class="navbar__link">Attractions</a></li>
+          <li><a href="#budget" class="navbar__link">Budget</a></li>
+        </ul>
+      </nav>
+      <div class="navbar__actions">
+        <button type="button" class="navbar__theme-btn" id="theme-toggle" aria-label="Toggle dark mode">
+          <span class="navbar__theme-icon" aria-hidden="true">🌙</span>
+        </button>
+        <button type="button" class="navbar__toggle" id="navbar-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navbar-nav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+      <div class="container hero__content">
+        <h1 class="hero__title">Plan Your Next Adventure</h1>
+        <p class="hero__subtitle">
+          Discover destinations, check the weather, explore attractions, and manage your travel budget — all in one place.
+        </p>
+      </div>
+    </section>
+
+    <!-- Search Box -->
+    <section id="search" class="search">
+      <div class="container">
+        <div class="search__card">
+          <h2 class="section-title">Find Your Destination</h2>
+          <form class="search__form" id="search-form" novalidate>
+            <div class="search__field search__field--destination">
+              <label for="destination">Destination</label>
+              <input
+                type="text"
+                id="destination"
+                name="destination"
+                placeholder="e.g. Paris, Tokyo, New York"
+                autocomplete="off"
+              >
+              <p class="search__error" id="search-error" role="alert" hidden>
+                Please enter a city name.
+              </p>
+            </div>
+            <div class="search__field">
+              <label for="start-date">Start Date</label>
+              <input type="date" id="start-date" name="start-date">
+            </div>
+            <div class="search__field">
+              <label for="end-date">End Date</label>
+              <input type="date" id="end-date" name="end-date">
+            </div>
+            <button type="submit" class="btn btn--primary search__btn" id="search-btn">
+              <span class="search__btn-label">Search</span>
+              <span class="search__spinner" hidden aria-hidden="true"></span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Favorites Section -->
+    <section id="favorites" class="section section--favorites">
+      <div class="container">
+        <h2 class="section-title">Favorite Destinations</h2>
+        <div id="favorites-content" class="favorites-panel">
+          <p class="favorites-panel__empty">Save destinations from the weather section to see them here.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Weather Section -->
+    <section id="weather" class="section section--weather">
+      <div class="container">
+        <h2 class="section-title">Weather</h2>
+        <div id="weather-content" class="weather-panel">
+          <p class="weather-panel__empty">Weather information will appear here after you search for a destination.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Attractions Section -->
+    <section id="attractions" class="section section--attractions">
+      <div class="container">
+        <h2 class="section-title">Attractions</h2>
+        <div id="attractions-content" class="attractions-panel">
+          <p class="attractions-panel__empty">Top attractions and points of interest will be listed here after you search.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Budget Section -->
+    <section id="budget" class="section section--budget">
+      <div class="container">
+        <h2 class="section-title">Budget</h2>
+        <div id="budget-content" class="budget-panel">
+          <p class="budget-panel__empty">Search for a destination to see exchange rates and plan your budget.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="footer__text">&copy; 2026 Travel Planner. Built for learning web development.</p>
+      <p class="footer__credit">Created by Aditya Phapale</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

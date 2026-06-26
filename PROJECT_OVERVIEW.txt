@@ -1,0 +1,206 @@
+================================================================================
+TRAVEL PLANNER — PROJECT OVERVIEW
+================================================================================
+
+This document explains how the Travel Planner web application was built, how it
+works, which technologies and APIs are used, and what tools were involved.
+
+
+--------------------------------------------------------------------------------
+1. APPROACH AND OUTLINE
+--------------------------------------------------------------------------------
+
+The project was built incrementally from scratch as a learning exercise, using
+only HTML, CSS, and vanilla JavaScript (no frameworks or build tools).
+
+Development followed this outline:
+
+  Step 1 — Static layout
+    Create the page structure: navbar, hero, search form, placeholder sections
+    for weather, attractions, and budget, plus a footer.
+
+  Step 2 — Styling and responsiveness
+  Step 3 — Search validation (JavaScript)
+  Step 4 — Weather integration (Open-Meteo geocoding + forecast)
+  Step 5 — Attractions integration (Wikipedia geosearch API)
+  Step 6 — Currency conversion + budget calculator
+  Step 7 — Packing suggestions, favorites, and dark mode (Local Storage)
+
+Core user flow:
+
+  1. User enters a city name and clicks Search.
+  2. The app geocodes the city to latitude/longitude (once, shared by all features).
+  3. Weather, attractions, and exchange rate requests run in parallel.
+  4. Results render in their respective sections.
+  5. User can save favorites, toggle dark mode, calculate a trip budget, and
+     view weather-based packing suggestions.
+
+
+--------------------------------------------------------------------------------
+2. PROJECT FILE STRUCTURE
+--------------------------------------------------------------------------------
+
+travel-planner/
+  index.html       — Page structure and content sections
+  style.css        — All visual styling (layout, colors, responsive rules)
+  script.js        — All application logic (API calls, UI updates, storage)
+  assets/
+    images/        — Folder for images (e.g. optional hero background)
+  PROJECT_OVERVIEW.txt — This file
+
+There is no bundler, no package.json, and no framework. The browser loads the
+three main files directly.
+
+
+--------------------------------------------------------------------------------
+3. MAIN FUNCTIONS AND WHAT THEY DO
+--------------------------------------------------------------------------------
+
+SEARCH AND ORCHESTRATION
+  handleSearch()           — Validates input, starts a destination search
+  searchDestination()      — Geocodes city, calls APIs in parallel, renders results
+  geocodeCity()            — Converts city name → coordinates (Open-Meteo)
+  setLoading()             — Disables search button and shows spinner during requests
+  fetchJSON()              — Shared helper: fetch URL and parse JSON response
+
+WEATHER
+  fetchWeatherByCoords()   — Gets current weather for lat/lon (Open-Meteo)
+  getWeatherInfo()         — Maps WMO weather code → description + emoji icon
+  isValidWeatherData()     — Checks API response has required fields
+  renderWeather()          — Builds and displays the weather card in the DOM
+  handleWeatherResult()    — Handles success/failure from weather API call
+
+PACKING SUGGESTIONS (conditional logic)
+  isRainyWeather()         — true if weather code indicates rain/storms
+  isSnowyWeather()         — true if weather code indicates snow
+  isColdTemperature()      — true if temperature < 10°C
+  isHotTemperature()       — true if temperature > 28°C
+  isWindy()                — true if wind speed > 8 m/s
+  getPackingSuggestions()  — Runs all checks, returns list of items to pack
+  dedupeSuggestions()      — Removes duplicate packing items
+  buildPackingListHTML()   — Renders packing list in the weather section
+
+ATTRACTIONS
+  fetchAttractions()       — Finds nearby Wikipedia articles (geosearch)
+  renderAttractions()      — Displays attraction cards (name, image, link, etc.)
+  handleAttractionsResult()— Handles success/failure from attractions API call
+
+CURRENCY AND BUDGET
+  getCurrencyForCountry()  — Maps country code → currency (EUR, USD, etc.)
+  fetchExchangeRate()      — Gets rate between destination and base currency
+  fetchFrankfurterRate()   — Primary exchange API (Frankfurter)
+  fetchFallbackExchangeRate() — Backup exchange API (open.er-api.com)
+  renderBudgetPanel()      — Shows exchange rate and budget form
+  handleBudgetSubmit()     — Calculates daily total, trip total, conversions
+  updateExchangeDisplay()  — Refreshes rate when user changes base currency
+
+FAVORITES (LOCAL STORAGE)
+  loadFromStorage()        — Reads and parses JSON from Local Storage
+  saveToStorage()          — Saves data as JSON string to Local Storage
+  loadFavorites()          — Returns array of saved destinations
+  saveFavorite()           — Adds a destination to favorites
+  removeFavorite()         — Removes a destination from favorites
+  toggleFavorite()         — Save or remove current destination
+  isFavorite()             — Checks if destination is already saved
+  renderFavoritesList()    — Displays saved destinations in the UI
+
+THEME (LOCAL STORAGE)
+  initTheme()              — Applies saved theme on page load
+  toggleTheme()            — Switches between light and dark mode
+  applyTheme()             — Sets data-theme attribute on <html>
+
+UTILITIES
+  escapeHTML()             — Prevents XSS when inserting user/API text into HTML
+  formatCityName()         — Formats "City, Country" display name
+  formatCurrency()         — Formats numbers as currency (Intl.NumberFormat)
+  truncateText()           — Shortens long description text
+
+
+--------------------------------------------------------------------------------
+4. BASIC WORKING PRINCIPLES
+--------------------------------------------------------------------------------
+
+DOM (Document Object Model)
+  The browser turns HTML into a tree of objects. JavaScript selects elements
+  (getElementById, querySelector) and updates them (innerHTML, classList, etc.).
+
+Event listeners
+  Functions run when users interact — e.g. form submit, button click, input change.
+
+async / await
+  API calls take time. async functions pause with await until fetch completes,
+  without freezing the page.
+
+Promise.allSettled()
+  After geocoding, weather, attractions, and exchange rate requests run at the
+  same time. Each section succeeds or fails independently.
+
+Conditional logic (if / else)
+  Used for validation, packing rules (rain → umbrella), and error handling.
+
+Local Storage
+  Browser storage that persists after closing the tab. Only stores strings, so
+  objects are converted with JSON.stringify() when saving and JSON.parse() when
+  reading.
+
+CSS variables (custom properties)
+  Colors and spacing defined once in :root. Dark mode overrides them under
+  [data-theme="dark"].
+
+
+--------------------------------------------------------------------------------
+5. APIs USED
+--------------------------------------------------------------------------------
+
+OPEN-METEO GEOCODING API
+  URL: https://geocoding-api.open-meteo.com/v1/search
+  Purpose: Convert city name → latitude, longitude, country, country code
+  Cost: Free, no API key required
+
+OPEN-METEO FORECAST API
+  URL: https://api.open-meteo.com/v1/forecast
+  Purpose: Current temperature, humidity, wind, weather code, feels-like temp
+  Input: latitude and longitude from geocoding
+  Cost: Free, no API key required
+
+WIKIPEDIA API (MediaWiki)
+  URL: https://en.wikipedia.org/w/api.php
+  Purpose: Nearby attractions via geosearch (articles near coordinates)
+  Returns: Title, summary extract, thumbnail image, Wikipedia link
+  Note: Not a dedicated tourism API — results are encyclopedia articles, not
+        curated attractions. Ratings are not available from this API.
+  Cost: Free, no API key required
+
+FRANKFURTER API (primary)
+  URL: https://api.frankfurter.app/latest
+  Purpose: Exchange rates between currencies (ECB reference data)
+  Cost: Free, no API key required
+
+OPEN.ER-API.COM (fallback)
+  URL: https://open.er-api.com/v6/latest
+  Purpose: Backup exchange rates when Frankfurter does not support a currency pair
+  Cost: Free, no API key required
+
+
+--------------------------------------------------------------------------------
+6. HOW STYLING WAS DONE
+--------------------------------------------------------------------------------
+
+Approach: Custom CSS only (no Bootstrap, Tailwind, or CSS frameworks).
+
+Techniques used:
+  • CSS custom properties (variables) for colors, shadows, radius, spacing
+  • Flexbox — navbar, hero, footer, card internals, favorite rows
+  • CSS Grid — search form, attraction cards, budget form, weather card layout
+  • Mobile-first responsive breakpoints (@media at 900px, 768px, 480px)
+  • BEM-like naming — e.g. .weather-card__title, .search__field
+  • Sticky navbar with backdrop blur
+  • Dark mode via [data-theme="dark"] variable overrides on <html>
+  • clamp() for fluid typography on hero title
+  • Travel-themed palette: ocean teal, sunset coral, sand backgrounds, slate text
+
+The hero section uses a gradient overlay with an optional background image
+(assets/images/hero-bg.jpg). If the image is missing, the gradient still displays.
+
+
+
